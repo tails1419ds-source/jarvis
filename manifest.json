@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Jarvis",
+  "version": "1.0.0",
+  "description": "A voice-controlled AI assistant that sees your open tabs and controls your browser.",
+  "minimum_chrome_version": "114",
+  "permissions": ["tabs", "tabGroups", "sidePanel", "storage", "scripting", "history", "bookmarks"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open Jarvis" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

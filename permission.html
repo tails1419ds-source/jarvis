@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Allow microphone for Jarvis</title>
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07101d;color:#d8e6f5;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+    main{max-width:380px;padding:24px;text-align:center}
+    button{background:#6cd0ff;color:#04121f;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+    p{color:#7a8fa8}
+    #msg{margin-top:14px;color:#d8e6f5}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Let Jarvis hear you</h1>
+    <p>Chrome needs your permission once. Click the button, then choose Allow.</p>
+    <button id="go">Allow microphone</button>
+    <p id="msg" role="status"></p>
+  </main>
+  <script src="permission.js"></script>
+</body>
+</html>

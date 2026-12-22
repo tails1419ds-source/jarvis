@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarvis</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <h1>Jarvis</h1>
+    <button id="settingsBtn" class="icon" aria-label="Settings" title="Settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <section id="stage">
+    <button id="orb" class="orb" data-state="idle" aria-label="Talk to Jarvis">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="core"></span>
+    </button>
+    <p id="status" role="status">Tap the orb and speak</p>
+  </section>
+
+  <main id="log" aria-live="polite">
+    <div id="empty">
+      <p>Try saying:</p>
+      <div class="chips">
+        <button type="button">Open YouTube and play lo-fi music</button>
+        <button type="button">What tabs do I have open?</button>
+        <button type="button">Close all tabs except Gmail</button>
+        <button type="button">Summarize this page</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="confirm" hidden>
+    <p id="confirmText"></p>
+    <div class="row">
+      <button id="deny" type="button">Cancel</button>
+      <button id="allow" type="button" class="primary">Allow</button>
+    </div>
+  </div>
+
+  <form id="composer" autocomplete="off">
+    <input id="text" type="text" placeholder="Or type a command" aria-label="Type a command">
+    <button type="submit" class="primary">Send</button>
+  </form>
+
+  <section id="settings" hidden>
+    <div class="settings-head">
+      <h2>Settings</h2>
+      <button id="closeSettings" type="button" class="icon" aria-label="Close settings">✕</button>
+    </div>
+    <form id="settingsForm">
+      <label>AI provider
+        <select id="provider"></select>
+      </label>
+      <label id="keyRow">API key
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Model
+        <input id="model" type="text" spellcheck="false">
+      </label>
+      <label id="baseRow">Base URL
+        <input id="baseUrl" type="text" spellcheck="false">
+      </label>
+      <p id="hint" class="hint"></p>
+      <label>Voice language
+        <select id="lang"></select>
+      </label>
+      <label>Speech recognition
+        <select id="stt">
+          <option value="browser">Browser (free, built in)</option>
+          <option value="gemini">Gemini (uses your Gemini key)</option>
+          <option value="groq">Groq Whisper (uses your Groq key)</option>
+        </select>
+      </label>
+      <p class="hint">Pick Gemini or Groq if the orb says the browser’s speech service is unavailable. Keys are saved per provider: select that provider above, paste its key, and save once.</p>
+      <label class="check"><input id="speak" type="checkbox"> Speak replies aloud</label>
+      <label class="check"><input id="wake" type="checkbox"> Always listening (say “Jarvis” first)</label>
+      <p class="hint">Your key is stored only in this browser. Always-listening works only while this panel is open.</p>
+      <button type="submit" class="primary">Save</button>
+    </form>
+  </section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
